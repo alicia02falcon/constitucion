@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b4232a">
+<title>Constitución 1978 · Estudia jugando</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Constitución">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f3ec;--card:#fff;--ink:#1c2230;--mute:#6b7080;--line:#e9e2d6;--acc:#b4232a;--acc2:#e0a100;--ok:#16a34a;--ko:#dc2626;--okbg:#e8f7ee;--kobg:#fdecec;--tip:#fff5d6;--tipc:#7a5a00;--sh:0 1px 2px rgba(28,34,48,.05),0 8px 24px rgba(28,34,48,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b1f29;--ink:#eef0f5;--mute:#9aa1b2;--line:#2a2f3c;--acc:#ef4444;--acc2:#fbbf24;--ok:#22c55e;--ko:#f87171;--okbg:#12301f;--kobg:#3a1717;--tip:#2e2610;--tipc:#fbd46b;--sh:none}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px Fraunces,Georgia,serif}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 14px Inter,sans-serif;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.logo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--acc2)}
+.chipsTop{display:flex;gap:6px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:14px;font-weight:700}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav.tabs button{flex:1;border:0;background:none;color:var(--mute);font:600 12px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;cursor:pointer;position:relative}
+nav.tabs button span{font-size:22px;line-height:1;filter:grayscale(1);opacity:.6;transition:.2s}
+nav.tabs button.on{color:var(--acc)}
+nav.tabs button.on span{filter:none;opacity:1;transform:scale(1.1)}
+.badge{position:absolute;top:0;left:calc(50% + 6px);background:var(--acc);color:#fff;font-size:11px;border-radius:99px;padding:0 6px;font-weight:700}
+.badge:empty{display:none}
+main{padding:8px 16px 110px;max-width:880px;margin:0 auto}
+@media(min-width:900px){
+  nav.tabs{position:sticky;top:8px;max-width:848px;margin:0 auto;border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:var(--sh)}
+  nav.tabs button{flex-direction:row;justify-content:center;font-size:15px;gap:8px;padding:10px}
+  nav.tabs button.on{background:var(--bg)}
+  nav.tabs button span{font-size:18px}
+  .badge{position:static}
+  main{padding:24px 16px 60px}
+}
+/* inicio */
+.hero{background:linear-gradient(135deg,#b4232a,#7a1218);color:#fff;border-radius:26px;padding:22px;display:flex;gap:16px;align-items:center;justify-content:space-between;box-shadow:var(--sh);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:rgba(224,161,0,.18)}
+.hero h2{margin:2px 0 12px;font-size:24px;line-height:1.15}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.8;font-weight:700}
+.xpbar{height:9px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;width:min(260px,100%)}
+.xpbar i{display:block;height:100%;background:var(--acc2);border-radius:99px;transition:width .8s}
+.small{font-size:13px;opacity:.85;margin-top:6px}
+.ring{--p:0;width:64px;height:64px;flex:none;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring>span{width:78%;height:78%;border-radius:50%;background:var(--card);display:grid;place-items:center;align-content:center;font-size:13px;font-weight:700;text-align:center;line-height:1.1}
+.hero .ring{width:112px;height:112px;background:conic-gradient(var(--acc2) calc(var(--p)*1%),rgba(255,255,255,.2) 0);position:relative;z-index:1}
+.hero .ring>span{background:#8f161d;color:#fff}
+.ring b{font-size:26px;display:block}
+.ring small{font-weight:500;font-size:10px;opacity:.85}
+.cta{width:100%;margin:16px 0 6px;border:0;border-radius:20px;background:var(--acc2);color:#1c2230;font:700 19px Inter,sans-serif;padding:16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;box-shadow:0 6px 0 #a67700;transition:transform .1s,box-shadow .1s}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 #a67700}
+.cta small{font-weight:500;font-size:13px;opacity:.75}
+.sec{font-size:21px;margin:26px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tcard{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+.tcard:hover{transform:translateY(-2px);border-color:var(--acc)}
+.tcard b{display:block;font-size:14px;line-height:1.2}
+.tcard small{color:var(--mute);font-size:12px}
+.tcard .ring{width:50px;height:50px}
+.tcard .ring>span{font-size:18px}
+/* comunes */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:12px;box-shadow:var(--sh)}
+.b{font:600 15px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 16px;cursor:pointer;transition:transform .1s}
+.b:active{transform:scale(.97)}
+.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.full{width:100%;margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.center{justify-content:center}
+.dos>*{flex:1}
+.muted{color:var(--mute);font-size:14px}
+.pill{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
+select{font:inherit;font-size:15px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.chk{flex-direction:row;align-items:center;gap:8px;margin:14px 0;font-size:14px}
+/* juego */
+.hud{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin:6px 2px 8px;font-size:15px}
+.combo{opacity:0;transition:.2s;color:var(--acc)}
+.combo.on{opacity:1;animation:late .5s}
+.bar{height:9px;background:var(--line);border-radius:99px;margin-bottom:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width .4s}
+.bar.reloj i{transition:width 1s linear}
+.q h2{font-size:22px;line-height:1.3;margin:12px 0 16px}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin:8px 0;padding:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;font:500 16px/1.35 Inter,sans-serif;cursor:pointer;transition:border-color .15s,opacity .2s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt:disabled:not(.ok):not(.ko){opacity:.45}
+.letra{flex:none;width:30px;height:30px;border-radius:9px;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt.ok{border-color:var(--ok);background:var(--okbg);animation:late .4s}
+.opt.ok .letra{background:var(--ok);color:#fff}
+.opt.ko{border-color:var(--ko);background:var(--kobg);animation:tiembla .4s}
+.opt.ko .letra{background:var(--ko);color:#fff}
+@keyframes late{50%{transform:scale(1.04)}}
+@keyframes tiembla{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.exp{margin-top:14px;padding:14px;border-radius:14px;font-size:15px;animation:sube .3s}
+.exp.ok{background:var(--okbg)}.exp.ko{background:var(--kobg)}
+.et{font-weight:700;margin-bottom:4px}
+@keyframes sube{from{opacity:0;transform:translateY(6px)}}
+.keys{font-size:12px;color:var(--mute);text-align:center}
+@media(hover:none){.keys{display:none}}
+.fin{text-align:center;padding:30px 20px}
+.emoji{font-size:46px;line-height:1.2}
+.big{font:700 68px/1 Fraunces,Georgia,serif;color:var(--acc);margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
+.stats div{background:var(--bg);border-radius:14px;padding:10px 4px;font-size:12px;color:var(--mute)}
+.stats b{display:block;font-size:20px;color:var(--ink)}
+/* modos */
+.modos{display:grid;gap:12px}
+@media(min-width:700px){.modos{grid-template-columns:1fr 1fr}.ancho{grid-column:1/-1}}
+.modo{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;text-align:left;font:inherit;color:inherit;box-shadow:var(--sh);display:block;width:100%}
+button.modo{cursor:pointer;transition:transform .15s,border-color .15s}
+button.modo:hover{transform:translateY(-2px);border-color:var(--acc)}
+.mi{font-size:34px;line-height:1.2}
+.modo b{font:600 21px Fraunces,Georgia,serif}
+.modo p{margin:4px 0 10px;color:var(--mute);font-size:14px}
+.rec{font-size:13px;font-weight:700;color:var(--acc)}
+/* tarjetas */
+.flip{perspective:1200px;cursor:pointer;margin-bottom:14px}
+.inner{display:grid;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;min-height:320px;box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,var(--card) 30%,var(--okbg))}
+.face h2{font-size:23px;margin:8px 0}
+.b.si{background:var(--ok);border-color:var(--ok);color:#fff}
+.b.no{background:var(--kobg);border-color:var(--ko);color:var(--ko)}
+/* aprender */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}
+.chipb{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.chipb.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nota{background:var(--tip);color:var(--tipc);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.may{display:grid;gap:8px}
+.may>div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.may .m{color:var(--acc);font-weight:600;font-size:14px}
+.may .pill{grid-row:1/3;grid-column:2;align-self:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tile b{font:700 24px Fraunces,Georgia,serif;color:var(--acc);display:block;line-height:1.1}
+.tile p{margin:6px 0;font-size:14px}
+.tl{position:relative;padding-left:28px;margin-top:6px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl>div{position:relative;margin-bottom:18px}
+.tl>div::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--bg)}
+.tl b{display:block;font:600 18px Fraunces,Georgia,serif}
+.tip{background:var(--tip);color:var(--tipc);border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:600}
+.lq{margin:4px 0;font-weight:600}.la{margin:0;color:var(--ok);font-weight:600}
+/* diálogo, efectos */
+dialog{border:0;border-radius:26px;padding:24px;max-width:520px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(15,18,25,.5);backdrop-filter:blur(3px)}
+dialog h2{margin:6px 0 4px}
+.x{float:right;border:0;background:var(--bg);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--ink)}
+.stack{display:grid;gap:8px;margin-top:16px}
+.stack .b{text-align:left}
+.subs{padding-left:18px;font-size:14px;margin:10px 0 0}
+.pop{position:fixed;left:50%;top:18%;background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:99px;font-weight:700;z-index:20;pointer-events:none;white-space:nowrap;animation:pop 1.7s ease forwards}
+.pop.grande{background:var(--acc2);color:#1c2230;font-size:19px;padding:14px 24px}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-24px)}}
+.cf{position:fixed;top:-16px;width:9px;height:15px;z-index:19;pointer-events:none;border-radius:2px;animation:caer linear forwards}
+@keyframes caer{to{transform:translateY(110vh) rotate(800deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="logo">CE</div>Constitución&nbsp;1978</div>
+  <div class="chipsTop"><span class="chip" id="racha" title="Días seguidos estudiando"></span><span class="chip" id="xp" title="Puntos de experiencia"></span></div>
+</div></header>
+<nav class="tabs">
+  <button data-v="inicio" onclick="tab('inicio')"><span>🏠</span>Inicio</button>
+  <button data-v="jugar" onclick="tab('jugar')"><span>🎮</span>Jugar</button>
+  <button data-v="aprender" onclick="tab('aprender')"><span>📚</span>Aprender</button>
+  <button data-v="fallos" onclick="tab('fallos')"><span>🎯</span>Fallos<i class="badge" id="nf"></i></button>
+</nav>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+
+<script>
+// ═══ PREGUNTAS ═══ Una por línea: TEMA|artículo|pregunta|correcta|incorrecta|incorrecta|incorrecta|explicación
+// TEMA: G P I II III IV V VI VII VIII IX X. Para añadir preguntas, añade líneas.
+const RAW = `
+G|Preámbulo|¿Quién «proclama su voluntad» en el Preámbulo?|La Nación española|El pueblo español|Las Cortes Generales|El Rey|«La Nación española, deseando establecer la justicia, la libertad y la seguridad…»
+G|—|¿Qué día se celebró el referéndum que ratificó la Constitución?|6 de diciembre de 1978|31 de octubre de 1978|27 de diciembre de 1978|29 de diciembre de 1978|Cortes: 31-oct · referéndum: 6-dic · sanción del Rey: 27-dic · BOE y entrada en vigor: 29-dic de 1978.
+G|—|¿Qué día sancionó el Rey la Constitución?|27 de diciembre de 1978|6 de diciembre de 1978|29 de diciembre de 1978|31 de octubre de 1978|Publicación en el BOE y entrada en vigor: 29-dic.
+G|D. final|¿Cuándo entró en vigor la Constitución?|El día de su publicación en el BOE (29-12-1978)|Al día siguiente de su publicación|A los 20 días de su publicación|El 1 de enero de 1979|Disposición final.
+G|—|¿Cuántos artículos tiene la Constitución?|169|159|179|196|169 artículos, más Preámbulo y disposiciones.
+G|—|Además del Título Preliminar, ¿cuántos títulos tiene?|10|9|11|8|Títulos I a X.
+G|—|¿Cuántas disposiciones transitorias tiene?|9|4|6|1|4 adicionales, 9 transitorias, 1 derogatoria y 1 final.
+G|—|¿Cuántas disposiciones adicionales tiene?|4|9|2|5|4 adicionales, 9 transitorias, 1 derogatoria y 1 final.
+G|—|¿Cuántas veces se ha reformado la Constitución (hasta 2024)?|3|2|1|4|1992 (art. 13.2), 2011 (art. 135) y 2024 (art. 49).
+G|13.2|¿Qué artículo se reformó en 1992?|El 13.2|El 135|El 49|El 23|Sufragio pasivo de extranjeros en elecciones municipales (Tratado de Maastricht).
+G|135|¿Qué artículo se reformó en 2011?|El 135|El 13.2|El 134|El 49|Introduce el principio de estabilidad presupuestaria.
+G|49|¿Qué artículo se reformó en 2024?|El 49|El 135|El 50|El 14|Sustituye «disminuidos» por «personas con discapacidad».
+G|D. derogatoria|¿Qué ley deroga expresamente la disposición derogatoria?|La Ley para la Reforma Política de 1977|El Código Civil|La Constitución de 1931|La Ley de Partidos Políticos|Además de las Leyes Fundamentales del régimen anterior.
+P|1.1|España se constituye en un Estado…|Social y democrático de Derecho|Democrático y federal|Social y autonómico|Liberal de Derecho|Art. 1.1.
+P|1.1|¿Cuáles son los valores superiores del ordenamiento jurídico?|Libertad, justicia, igualdad y pluralismo político|Libertad, igualdad, fraternidad y solidaridad|Justicia, solidaridad, legalidad y pluralismo|Libertad, seguridad, igualdad y dignidad|Art. 1.1.
+P|1.2|La soberanía nacional reside en…|El pueblo español|Las Cortes Generales|El Rey|La Nación española|Del que emanan los poderes del Estado.
+P|1.3|La forma política del Estado español es…|La Monarquía parlamentaria|La Monarquía constitucional|El Estado autonómico|La Monarquía hereditaria|Art. 1.3.
+P|2|La Constitución se fundamenta en…|La indisoluble unidad de la Nación española|La soberanía de las Comunidades Autónomas|El pacto entre nacionalidades|La voluntad de las Cortes|Y reconoce el derecho a la autonomía de nacionalidades y regiones y la solidaridad entre ellas.
+P|3.1|Respecto al castellano, todos los españoles tienen…|El deber de conocerlo y el derecho a usarlo|El derecho a conocerlo y el deber de usarlo|El deber de conocerlo y de usarlo|Solo el derecho a usarlo|Las demás lenguas son también oficiales en sus CCAA según sus Estatutos.
+P|4.1|En la bandera, la franja amarilla es…|De doble anchura que cada una de las rojas|De igual anchura que cada una de las rojas|De triple anchura que las rojas|La mitad que cada una de las rojas|Roja, amarilla y roja, en tres franjas horizontales.
+P|5|La capital del Estado es…|La villa de Madrid|La ciudad de Madrid|La Comunidad de Madrid|La provincia de Madrid|Art. 5.
+P|6|¿Qué artículo regula los partidos políticos?|6|7|22|23|Expresan el pluralismo político; su estructura y funcionamiento deben ser democráticos.
+P|7|¿Qué artículo regula sindicatos y asociaciones empresariales?|7|6|28|22|Art. 7.
+P|8.1|Las Fuerzas Armadas están constituidas por…|Ejército de Tierra, Armada y Ejército del Aire|Ejército de Tierra, Armada, Ejército del Aire y Guardia Civil|Ejército de Tierra y Armada|Las FFAA y los Cuerpos de Seguridad del Estado|Misión: garantizar soberanía e independencia y defender integridad territorial y ordenamiento constitucional.
+P|9.1|Los ciudadanos y los poderes públicos están sujetos a…|La Constitución y al resto del ordenamiento jurídico|Solo la Constitución|Las leyes orgánicas|El Derecho de la Unión Europea|Art. 9.1.
+P|9.2|Según el art. 9.2, promover que la libertad y la igualdad sean reales y efectivas corresponde a…|Los poderes públicos|Los ciudadanos|Las Cortes Generales|El Gobierno|Art. 9.2.
+P|9.3|¿Qué principio NO garantiza el art. 9.3?|Oportunidad|Legalidad|Jerarquía normativa|Seguridad jurídica|Legalidad, jerarquía normativa, publicidad, irretroactividad de las sancionadoras no favorables, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad.
+P|9.3|El art. 9.3 garantiza la irretroactividad de…|Las disposiciones sancionadoras no favorables o restrictivas de derechos individuales|Todas las leyes|Las leyes penales favorables|Las normas tributarias|Art. 9.3.
+I|—|¿Qué artículos comprende el Título I?|Del 10 al 55|Del 10 al 52|Del 1 al 55|Del 14 al 55|«De los derechos y deberes fundamentales».
+I|10.1|Según el art. 10.1, es fundamento del orden político y de la paz social…|La dignidad de la persona|La soberanía nacional|La unidad de la Nación|El pluralismo político|Junto a los derechos inviolables que le son inherentes, el libre desarrollo de la personalidad y el respeto a la ley y a los derechos de los demás.
+I|10.2|Las normas sobre derechos fundamentales se interpretan conforme a…|La Declaración Universal de Derechos Humanos y los tratados ratificados por España|La Carta de las Naciones Unidas|La jurisprudencia del Tribunal Supremo|Solo el Derecho de la Unión Europea|Art. 10.2.
+I|11.2|¿Puede privarse de la nacionalidad a un español de origen?|No, en ningún caso|Sí, por sentencia firme|Sí, por ley orgánica|Sí, si adquiere otra nacionalidad|Art. 11.2.
+I|11.3|El Estado puede concertar tratados de doble nacionalidad con…|Países iberoamericanos o con particular vinculación con España|Estados de la Unión Europea|Cualquier Estado de la ONU|Solo Portugal y Andorra|Art. 11.3.
+I|12|¿A qué edad son mayores de edad los españoles?|18 años|16 años|21 años|17 años|Art. 12.
+I|13.2|Solo los españoles son titulares de los derechos del art. 23, salvo…|Sufragio activo y pasivo en elecciones municipales|Sufragio en elecciones autonómicas|Acceso a la función pública|Sufragio en elecciones generales|Atendiendo a criterios de reciprocidad (reforma de 1992).
+I|14|¿Dónde se sitúa el art. 14 (igualdad)?|En el Capítulo II, antes de la Sección 1.ª|En la Sección 1.ª del Capítulo II|En el Capítulo I|En el Título Preliminar|Por eso se cita aparte: «art. 14 y Sección 1.ª».
+I|15|Según la Constitución, la pena de muerte queda abolida…|Salvo lo que dispongan las leyes penales militares para tiempos de guerra|Sin ninguna excepción|Salvo para delitos de terrorismo|Salvo durante el estado de sitio|Es el texto del art. 15 (la LO 11/1995 la suprimió también en tiempo de guerra).
+I|16.2|¿Puede obligarse a alguien a declarar sobre su ideología, religión o creencias?|No, nadie puede ser obligado|Sí, ante un juez|Sí, a efectos censales|Sí, en estado de excepción|Art. 16.2.
+I|16.3|¿Qué dice el art. 16.3 sobre las confesiones religiosas?|Ninguna confesión tendrá carácter estatal|La religión católica es la oficial del Estado|El Estado no coopera con ninguna confesión|Solo se reconocen las confesiones inscritas|Los poderes públicos cooperan con la Iglesia Católica y las demás confesiones.
+I|17.2|Plazo máximo de la detención preventiva|72 horas|24 horas|48 horas|5 días|Después, libertad o disposición judicial.
+I|17.4|¿Qué procedimiento garantiza la puesta inmediata a disposición judicial de quien está detenido ilegalmente?|Habeas corpus|Recurso de amparo|Habeas data|Cuestión de inconstitucionalidad|Art. 17.4.
+I|18.2|¿Cuándo puede entrarse en un domicilio sin consentimiento del titular?|Con resolución judicial o en caso de flagrante delito|Con orden del Ministerio Fiscal|Con autorización del Delegado del Gobierno|Nunca|Art. 18.2.
+I|18.3|¿Qué garantiza el art. 18.3?|El secreto de las comunicaciones, salvo resolución judicial|La libertad de expresión|El derecho de rectificación|El derecho a la propia imagen|En especial, postales, telegráficas y telefónicas.
+I|19|¿Qué artículo reconoce la libertad de residencia y circulación?|19|17|21|20|Art. 19.
+I|20.5|¿Quién puede acordar el secuestro de publicaciones y grabaciones?|Solo una resolución judicial|El Gobierno|El Ministerio Fiscal|La autoridad gubernativa|Art. 20.5.
+I|21.2|Para una manifestación en un lugar de tránsito público hace falta…|Comunicación previa a la autoridad|Autorización previa de la autoridad|Autorización judicial|Nada|Solo puede prohibirse por razones fundadas de alteración del orden público con peligro para personas o bienes.
+I|22.4|Las asociaciones solo pueden ser disueltas o suspendidas…|En virtud de resolución judicial motivada|Por decisión del Gobierno|Por el Ministerio del Interior|Por el Defensor del Pueblo|Art. 22.4.
+I|22.5|¿Qué asociaciones prohíbe el art. 22?|Las secretas y las de carácter paramilitar|Las religiosas|Las juveniles|Las de ámbito internacional|También son ilegales las que persigan fines o usen medios tipificados como delito.
+I|23|¿Qué artículo recoge el derecho a participar en los asuntos públicos?|23|22|29|6|Directamente o por representantes libremente elegidos.
+I|24|¿Qué artículo recoge la tutela judicial efectiva?|24|25|17|117|Art. 24.
+I|25.2|Las penas privativas de libertad estarán orientadas hacia…|La reeducación y reinserción social|El castigo del delito|La reparación a la víctima|La prevención general|Y no podrán consistir en trabajos forzados.
+I|25.3|¿Puede la Administración civil imponer sanciones que impliquen privación de libertad?|No|Sí, hasta 72 horas|Sí, en estado de alarma|Solo con autorización judicial|Art. 25.3.
+I|26|¿Qué prohíbe el art. 26?|Los Tribunales de Honor en la Administración civil y las organizaciones profesionales|Los tribunales consuetudinarios|La jurisdicción militar|El Jurado|Art. 26.
+I|27.4|La enseñanza básica es…|Obligatoria y gratuita|Obligatoria pero no gratuita|Gratuita pero voluntaria|Obligatoria hasta los 18 años|Art. 27.4.
+I|27.10|¿Qué reconoce el art. 27.10?|La autonomía de las Universidades|La libertad de cátedra|La gratuidad universitaria|La enseñanza religiosa obligatoria|La libertad de cátedra está en el art. 20.1.c.
+I|28.2|¿En qué parte está el derecho de huelga?|Sección 1.ª del Capítulo II del Título I|Sección 2.ª del Capítulo II|Capítulo III (principios rectores)|Título VII|Art. 28.2: protegido por amparo.
+I|29|El derecho de petición es…|Individual y colectivo, por escrito|Solo individual|Solo colectivo|Solo verbal|Los sometidos a disciplina militar, solo individualmente.
+I|30|El derecho y deber de defender a España está en el art.…|30|8|29|31|La objeción de conciencia del art. 30 está protegida por amparo.
+I|31|¿Qué artículo regula el sistema tributario justo?|31|133|134|35|Inspirado en igualdad y progresividad, sin alcance confiscatorio.
+I|32|¿En qué sección está el derecho a contraer matrimonio?|Sección 2.ª del Capítulo II|Sección 1.ª del Capítulo II|Capítulo III|Capítulo I|Sección 2.ª: «De los derechos y deberes de los ciudadanos».
+I|33|El derecho a la propiedad privada y a la herencia está en…|El art. 33|El art. 38|El art. 128|El art. 47|Expropiación solo por utilidad pública o interés social, con indemnización.
+I|38|¿Qué artículo reconoce la libertad de empresa?|38|35|33|128|En el marco de la economía de mercado.
+I|39-52|¿Cómo se llama el Capítulo III del Título I?|De los principios rectores de la política social y económica|De los derechos y deberes de los ciudadanos|De las garantías de las libertades|De los derechos fundamentales y libertades públicas|Arts. 39 a 52.
+I|43|¿Qué artículo reconoce el derecho a la protección de la salud?|43|41|45|49|Art. 43.
+I|45|¿Qué artículo recoge el derecho a un medio ambiente adecuado?|45|43|47|46|Art. 45.
+I|47|El derecho a una vivienda digna y adecuada está en…|El art. 47, Capítulo III (principios rectores)|El art. 33, Sección 2.ª|El art. 18, Sección 1.ª|El art. 47, Sección 1.ª|Art. 47.
+I|50|¿Qué garantiza el art. 50 durante la tercera edad?|Pensiones adecuadas y periódicamente actualizadas|Pensiones mínimas fijadas por ley orgánica|Transporte gratuito|Asistencia sanitaria privada|Art. 50.
+I|53.2|¿Qué derechos protege el recurso de amparo ante el TC?|Art. 14, Sección 1.ª del Cap. II y objeción de conciencia (art. 30)|Todos los del Título I|Todo el Capítulo II|Solo los de la Sección 1.ª|Art. 53.2.
+I|53.3|Los principios rectores del Capítulo III…|Solo se alegan ante la jurisdicción ordinaria según las leyes que los desarrollen|Se alegan directamente en amparo|Solo vinculan al legislador autonómico|No pueden alegarse nunca|Art. 53.3.
+I|54|El Defensor del Pueblo es…|Alto comisionado de las Cortes Generales|Un órgano dependiente del Gobierno|Un órgano del Poder Judicial|Un órgano consultivo del Rey|Defiende los derechos del Título I; regulado por ley orgánica.
+I|55.1|¿Con qué estados pueden suspenderse los derechos del art. 55.1?|Excepción y sitio|Solo sitio|Alarma, excepción y sitio|Alarma y excepción|El estado de alarma no aparece en el art. 55.1.
+II|56.1|El Rey es…|Jefe del Estado, símbolo de su unidad y permanencia|Jefe del Estado y del Gobierno|Presidente de las Cortes Generales|Jefe del Gobierno|Arbitra y modera el funcionamiento regular de las instituciones.
+II|56.3|La persona del Rey es…|Inviolable y no está sujeta a responsabilidad|Inviolable, pero responde ante el Tribunal Supremo|Responsable ante las Cortes|Responsable ante el TC|Sus actos están siempre refrendados.
+II|57.1|La Corona es hereditaria en los sucesores de…|S. M. Don Juan Carlos I de Borbón|Don Juan de Borbón|Alfonso XIII|Felipe VI|«legítimo heredero de la dinastía histórica».
+II|57.1|En el mismo grado de sucesión, según el texto vigente, se prefiere…|El varón a la mujer|La mujer al varón|El de más edad, sin distinción de sexo|A quien designen las Cortes|Primogenitura y representación; en el mismo grado, varón a mujer; en el mismo sexo, el de más edad.
+II|57.2|El heredero de la Corona tiene la dignidad de…|Príncipe de Asturias|Duque de Madrid|Conde de Barcelona|Infante de Castilla|Art. 57.2.
+II|57.3|Si se extinguen todas las líneas sucesorias, provee la sucesión…|Las Cortes Generales|El Gobierno|El Congreso|El Tribunal Constitucional|En la forma que más convenga a los intereses de España.
+II|57.5|Abdicaciones, renuncias y dudas en el orden de sucesión se resuelven por…|Ley orgánica|Real decreto|Ley ordinaria|Referéndum|Art. 57.5.
+II|59.4|Para ser Regente hay que ser…|Español y mayor de edad|Español, mayor de edad y de la Familia Real|Mayor de 30 años|Miembro de las Cortes|Art. 59.4.
+II|61.1|El Rey, al ser proclamado, jura ante…|Las Cortes Generales|El Congreso de los Diputados|El Tribunal Constitucional|El Consejo de Estado|Desempeñar fielmente sus funciones y guardar la Constitución.
+II|62|¿Qué función NO corresponde al Rey?|Autorizar indultos generales|Ejercer el mando supremo de las FFAA|El Alto Patronazgo de las Reales Academias|Sancionar y promulgar las leyes|El derecho de gracia no permite indultos generales (art. 62.i).
+II|64.1|¿Quién refrenda la propuesta y el nombramiento del Presidente del Gobierno?|El Presidente del Congreso|El Presidente del Gobierno saliente|El Presidente del Senado|El Ministro de Justicia|También la disolución del art. 99.5.
+II|64.2|De los actos del Rey son responsables…|Las personas que los refrenden|El propio Rey|El Consejo de Estado|La Casa del Rey|Art. 64.2.
+II|65.2|¿Quién nombra y releva a los miembros civiles y militares de la Casa del Rey?|El Rey, libremente|El Gobierno|Las Cortes|El Presidente del Gobierno, con refrendo|Art. 65.2.
+III|66.1|Las Cortes Generales están formadas por…|Congreso de los Diputados y Senado|Solo el Congreso de los Diputados|Congreso, Senado y Gobierno|Congreso, Senado y Parlamentos autonómicos|Representan al pueblo español.
+III|66.3|Las Cortes Generales son…|Inviolables|Irresponsables|Indisolubles|Permanentes|Art. 66.3.
+III|67.2|Los miembros de las Cortes…|No están ligados por mandato imperativo|Están ligados al mandato de su partido|Deben votar con su grupo|Pueden delegar su voto libremente|El voto es personal e indelegable (art. 79.3).
+III|68.1|¿Cuántos Diputados puede tener el Congreso?|Mínimo 300 y máximo 400|Exactamente 350|Mínimo 250 y máximo 350|Mínimo 350 y máximo 400|La ley electoral fija 350.
+III|68.2|La circunscripción electoral del Congreso es…|La provincia|La comunidad autónoma|El municipio|Única nacional|Ceuta y Melilla eligen 1 Diputado cada una.
+III|68.2|¿Cuántos Diputados eligen Ceuta y Melilla?|1 cada una|2 cada una|1 entre ambas|4 cada una|En el Senado, 2 cada una.
+III|68.3|El sistema electoral del Congreso se basa en criterios de…|Representación proporcional|Mayoría simple|Mayoría absoluta|Representación territorial|Art. 68.3.
+III|68.4|El Congreso se elige por…|4 años|5 años|3 años|6 años|Termina a los 4 años o con la disolución.
+III|69.1|El Senado es la Cámara de…|Representación territorial|Representación popular|Segunda lectura|Representación exclusiva de las CCAA|Art. 69.1.
+III|69.2|¿Cuántos Senadores elige cada provincia?|4|3|2|5|Islas mayores (Gran Canaria, Mallorca, Tenerife): 3; resto de islas o agrupaciones: 1.
+III|69.5|Las Comunidades Autónomas designan…|1 Senador y otro más por cada millón de habitantes|2 Senadores cada una|1 Senador por cada 500.000 habitantes|4 Senadores cada una|Los designa la Asamblea legislativa.
+III|71.2|Diputados y Senadores solo pueden ser detenidos…|En caso de flagrante delito|Con autorización del Rey|Nunca durante su mandato|Con autorización del Gobierno|Para inculparlos o procesarlos hace falta autorización de su Cámara.
+III|71.3|¿Qué tribunal es competente en las causas contra Diputados y Senadores?|La Sala de lo Penal del Tribunal Supremo|El Tribunal Constitucional|La Audiencia Nacional|El TSJ de su comunidad|Art. 71.3.
+III|72.1|Los Reglamentos de las Cámaras se aprueban por…|Mayoría absoluta|Mayoría simple|Tres quintos|Dos tercios|En votación final sobre su totalidad.
+III|73.1|Periodos ordinarios de sesiones|Septiembre–diciembre y febrero–junio|Enero–junio y septiembre–diciembre|Octubre–diciembre y febrero–julio|Septiembre–junio sin interrupción|Art. 73.1.
+III|75.3|¿Qué NO puede delegarse en las Comisiones Legislativas?|Reforma constitucional, cuestiones internacionales, leyes orgánicas y de bases y Presupuestos|Las leyes ordinarias|Ninguna materia|Solo los Presupuestos|Art. 75.3.
+III|76.1|Las conclusiones de las comisiones de investigación…|No vinculan a los Tribunales, pero pueden comunicarse al Ministerio Fiscal|Vinculan a los Tribunales|Tienen valor de sentencia|Se elevan al Tribunal Supremo|Art. 76.1.
+III|78.1|La Diputación Permanente de cada Cámara tiene un mínimo de…|21 miembros|30 miembros|15 miembros|50 miembros|La preside el Presidente de la Cámara.
+III|81.1|¿Cuál de estas materias requiere ley orgánica?|El régimen electoral general|Los Presupuestos Generales del Estado|El Código Civil|La ley de tráfico|También derechos fundamentales y libertades públicas, Estatutos de Autonomía y las demás previstas en la CE.
+III|81.2|Las leyes orgánicas requieren…|Mayoría absoluta del Congreso en una votación final sobre el conjunto|Mayoría absoluta de ambas Cámaras|Tres quintos del Congreso|Mayoría simple de las Cortes|Art. 81.2.
+III|82.2|Para elaborar textos articulados, la delegación legislativa se otorga mediante…|Ley de bases|Ley ordinaria|Ley orgánica|Decreto-ley|Para refundir textos basta una ley ordinaria.
+III|85|Las disposiciones del Gobierno con delegación legislativa se llaman…|Decretos legislativos|Decretos-leyes|Leyes orgánicas|Reales decretos|Art. 85.
+III|86.1|Los decretos-leyes se dictan en caso de…|Extraordinaria y urgente necesidad|Estado de alarma|Delegación de las Cortes|Falta de Presupuestos|Son disposiciones legislativas provisionales.
+III|86.1|¿Qué NO puede afectar un decreto-ley?|El Derecho electoral general|Medidas económicas urgentes|La organización de los Ministerios|Ayudas por catástrofes|Tampoco instituciones básicas del Estado, derechos del Título I ni régimen de las CCAA.
+III|86.2|Plazo para que el Congreso convalide o derogue un decreto-ley|30 días desde su promulgación|15 días|60 días|3 meses|Art. 86.2.
+III|87.3|¿Cuántas firmas exige la iniciativa legislativa popular?|500.000|1.000.000|250.000|100.000|Art. 87.3.
+III|87.3|¿En qué materias NO cabe iniciativa legislativa popular?|Orgánicas, tributarias, internacionales y prerrogativa de gracia|Educación y sanidad|Medio ambiente|Vivienda|Art. 87.3.
+III|90.2|Plazo del Senado para vetar o enmendar un proyecto de ley ordinario|2 meses|1 mes|20 días|3 meses|En proyectos urgentes, 20 días naturales.
+III|90.2|El veto del Senado se aprueba por…|Mayoría absoluta|Mayoría simple|Tres quintos|Dos tercios|El Congreso lo levanta por mayoría absoluta o, pasados 2 meses, por mayoría simple.
+III|91|Plazo del Rey para sancionar las leyes aprobadas por las Cortes|15 días|30 días|10 días|1 mes|Y las promulga y ordena su inmediata publicación.
+III|92.2|El referéndum consultivo lo convoca el Rey a propuesta del Presidente del Gobierno, previamente autorizada por…|El Congreso de los Diputados|Las Cortes Generales|El Senado|El Consejo de Ministros|Art. 92.2.
+III|93|Atribuir competencias constitucionales a una organización internacional requiere…|Ley orgánica|Ley ordinaria|Reforma constitucional|Referéndum|Vía de la adhesión a las Comunidades Europeas.
+III|95.1|Un tratado con estipulaciones contrarias a la Constitución exige…|Previa revisión constitucional|Ley orgánica|Autorización del Senado|Referéndum consultivo|El Gobierno o cualquiera de las Cámaras puede pedir al TC que lo declare.
+IV|97|Según el art. 97, el Gobierno ejerce…|La función ejecutiva y la potestad reglamentaria|La potestad legislativa|La función jurisdiccional|La potestad legislativa y reglamentaria|Dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado.
+IV|98.1|¿Quiénes componen el Gobierno?|Presidente, Vicepresidentes en su caso, Ministros y demás miembros que establezca la ley|Solo el Presidente y los Ministros|Presidente, Ministros y Secretarios de Estado|Presidente, Vicepresidentes y Delegados del Gobierno|Art. 98.1.
+IV|99.3|En la primera votación de investidura, el candidato necesita…|Mayoría absoluta del Congreso|Mayoría simple del Congreso|Mayoría absoluta de las Cortes|Tres quintos del Congreso|Si no la obtiene, nueva votación 48 horas después.
+IV|99.3|Si falla la primera votación de investidura, la segunda se celebra…|48 horas después, por mayoría simple|24 horas después, por mayoría absoluta|72 horas después, por mayoría simple|7 días después, por mayoría simple|Art. 99.3.
+IV|99.5|Si nadie obtiene la confianza, el Rey disuelve las Cámaras pasado…|2 meses desde la primera votación|1 mes desde la primera votación|3 meses desde las elecciones|2 meses desde las elecciones|Con refrendo del Presidente del Congreso.
+IV|101.1|¿Cuándo cesa el Gobierno?|Tras elecciones generales, pérdida de confianza, dimisión o fallecimiento del Presidente|Solo tras elecciones generales|Cuando lo decida el Rey|Tras ganar una cuestión de confianza|Sigue en funciones hasta que tome posesión el nuevo.
+IV|102.1|La responsabilidad criminal del Presidente y los miembros del Gobierno se exige ante…|La Sala de lo Penal del Tribunal Supremo|El Tribunal Constitucional|La Audiencia Nacional|El Congreso|Art. 102.1.
+IV|102.2|La acusación por traición o delito contra la seguridad del Estado requiere…|Iniciativa de 1/4 del Congreso y aprobación por su mayoría absoluta|Mayoría simple del Senado|Querella del Fiscal General|Tres quintos de ambas Cámaras|Y no cabe la prerrogativa real de gracia.
+IV|103.1|¿Qué principio NO cita el art. 103.1 para la Administración?|Autonomía|Eficacia|Desconcentración|Jerarquía|Eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.
+IV|104.1|Las Fuerzas y Cuerpos de Seguridad dependen…|Del Gobierno|Del Ministerio de Defensa|De las Cortes|Del Poder Judicial|Protegen el libre ejercicio de los derechos y la seguridad ciudadana.
+IV|107|El supremo órgano consultivo del Gobierno es…|El Consejo de Estado|El Consejo General del Poder Judicial|El Consejo Económico y Social|El Tribunal de Cuentas|Art. 107.
+V|112|La cuestión de confianza se entiende otorgada con…|Mayoría simple de los Diputados|Mayoría absoluta|Tres quintos|Dos tercios|La plantea el Presidente, previa deliberación del Consejo de Ministros.
+V|113.1|La moción de censura se aprueba por…|Mayoría absoluta del Congreso|Mayoría simple del Congreso|Mayoría absoluta de las Cortes|Tres quintos del Congreso|Art. 113.1.
+V|113.2|La moción de censura debe proponerla al menos…|La décima parte de los Diputados|La quinta parte de los Diputados|La cuarta parte de los Diputados|50 Diputados|Y debe incluir un candidato a la Presidencia (moción constructiva).
+V|113.3|La moción de censura no puede votarse hasta que pasen…|5 días desde su presentación|48 horas|3 días|10 días|En los 2 primeros días pueden presentarse mociones alternativas.
+V|113.4|Si la moción de censura no prospera, sus firmantes…|No pueden presentar otra en el mismo periodo de sesiones|No pueden presentar otra en la legislatura|Pierden su escaño|Deben esperar 1 año|Art. 113.4.
+V|115.3|No puede acordarse una nueva disolución antes de que pase…|1 año desde la anterior (salvo el art. 99.5)|6 meses|2 años|4 años|Tampoco con una moción de censura en trámite.
+V|116.2|El estado de alarma lo declara…|El Gobierno por decreto en Consejo de Ministros, por 15 días máximo|El Congreso por mayoría absoluta|El Gobierno, previa autorización del Congreso|El Rey|Dando cuenta al Congreso; la prórroga requiere su autorización.
+V|116.3|El estado de excepción lo declara…|El Gobierno, previa autorización del Congreso|El Congreso por mayoría absoluta|El Gobierno, dando cuenta al Congreso|El Senado|Máximo 30 días, prorrogable por otro plazo igual.
+V|116.4|El estado de sitio lo declara…|El Congreso por mayoría absoluta, a propuesta exclusiva del Gobierno|El Gobierno, previa autorización del Congreso|El Rey, a propuesta del Gobierno|Las Cortes Generales por tres quintos|Art. 116.4.
+V|116.5|Mientras esté declarado alguno de los estados del art. 116…|No puede disolverse el Congreso|Se suspenden las Cortes|Se disuelve el Congreso|Asume sus funciones el Senado|Las Cámaras quedan convocadas automáticamente si no están en sesión.
+VI|117.1|La justicia emana del pueblo y se administra en nombre de…|El Rey|El pueblo|El Estado|Las Cortes Generales|Por Jueces y Magistrados independientes, inamovibles, responsables y sometidos únicamente a la ley.
+VI|117.6|¿Qué tribunales prohíbe el art. 117.6?|Los Tribunales de excepción|Los tribunales consuetudinarios|La jurisdicción militar|El Jurado|Art. 117.6.
+VI|119|La justicia es gratuita…|Cuando lo disponga la ley y, en todo caso, para quien acredite insuficiencia de recursos|Siempre|Nunca|Solo en el orden penal|Art. 119.
+VI|120.2|El procedimiento judicial será…|Predominantemente oral, sobre todo en materia criminal|Escrito|Secreto|Exclusivamente oral|Las sentencias serán siempre motivadas y se pronunciarán en audiencia pública.
+VI|122.3|El Consejo General del Poder Judicial lo forman…|El Presidente del Tribunal Supremo y 20 miembros|12 miembros|21 vocales, sin Presidente|El Presidente del TS y 12 miembros|Nombrados por el Rey.
+VI|122.3|El mandato de los miembros del CGPJ es de…|5 años|4 años|9 años|6 años|Art. 122.3.
+VI|122.3|¿Cuántos vocales del CGPJ propone el Congreso?|4, por mayoría de tres quintos|6, por mayoría absoluta|6, por mayoría de tres quintos|2, por mayoría simple|Otros 4 el Senado y 12 entre Jueces y Magistrados.
+VI|123.1|El Tribunal Supremo es…|El órgano jurisdiccional superior en todos los órdenes, salvo en garantías constitucionales|El intérprete supremo de la Constitución|El órgano de gobierno de los jueces|Superior solo en lo civil y lo penal|Con jurisdicción en toda España.
+VI|123.2|El Presidente del Tribunal Supremo lo nombra el Rey a propuesta de…|El CGPJ|El Gobierno|El Congreso|El propio Tribunal Supremo|Art. 123.2.
+VI|124.2|El Ministerio Fiscal actúa conforme a los principios de…|Unidad de actuación y dependencia jerárquica, con sujeción a legalidad e imparcialidad|Independencia y oportunidad|Autonomía y descentralización|Jerarquía y discrecionalidad|Art. 124.2.
+VI|124.4|El Fiscal General del Estado lo nombra el Rey a propuesta de…|El Gobierno, oído el CGPJ|El CGPJ|El Congreso|El Ministro de Justicia|Art. 124.4.
+VI|125|¿Qué institución de participación ciudadana en la justicia recoge el art. 125?|El Jurado|Los juzgados de paz|El arbitraje|La mediación|También la acción popular y los tribunales consuetudinarios y tradicionales.
+VI|127.1|Jueces, Magistrados y Fiscales en activo NO pueden…|Pertenecer a partidos políticos o sindicatos|Formar asociaciones profesionales|Votar en elecciones|Ejercer la docencia|Sí pueden formar asociaciones profesionales.
+VII|128.1|Según el art. 128.1, toda la riqueza del país…|Está subordinada al interés general|Pertenece al Estado|Es de libre disposición|Se reparte por igual|Art. 128.1.
+VII|133.1|La potestad originaria para establecer tributos corresponde…|Exclusivamente al Estado, mediante ley|Al Estado y a las CCAA por igual|A los Ayuntamientos|Al Gobierno, mediante decreto|CCAA y corporaciones locales pueden establecerlos según la CE y las leyes.
+VII|134.2|Los Presupuestos Generales del Estado tienen carácter…|Anual|Bienal|Trienal|Plurianual|Art. 134.2.
+VII|134.3|El Gobierno presenta los Presupuestos al Congreso al menos…|3 meses antes de que expiren los del año anterior|6 meses antes|1 mes antes|2 meses antes|Art. 134.3.
+VII|134.4|Si los Presupuestos no se aprueban antes del primer día del ejercicio…|Se prorrogan automáticamente los del anterior|Se disuelven las Cortes|El Gobierno los aprueba por decreto-ley|Se paraliza el gasto público|Hasta la aprobación de los nuevos.
+VII|135|¿Qué principio consagra el art. 135?|Estabilidad presupuestaria|Progresividad fiscal|Planificación económica|Solidaridad interterritorial|Reformado en 2011.
+VII|136.1|El Tribunal de Cuentas depende directamente de…|Las Cortes Generales|El Gobierno|El Ministerio de Hacienda|El Tribunal Supremo|Supremo órgano fiscalizador de las cuentas y la gestión económica del Estado.
+VIII|137|El Estado se organiza territorialmente en…|Municipios, provincias y Comunidades Autónomas|Municipios, comarcas y provincias|Provincias y Comunidades Autónomas|Municipios, provincias, comarcas y CCAA|Todas con autonomía para la gestión de sus intereses.
+VIII|140|Los Alcaldes son elegidos…|Por los Concejales o por los vecinos|Siempre por los vecinos|Por la Diputación Provincial|Por el Gobierno autonómico|Los Concejales, por sufragio universal, igual, libre, directo y secreto.
+VIII|141.4|En los archipiélagos, las islas tienen además administración propia en forma de…|Cabildos o Consejos|Diputaciones|Comarcas|Mancomunidades|Art. 141.4.
+VIII|145.1|¿Se admite la federación de Comunidades Autónomas?|No, en ningún caso|Sí, con autorización de las Cortes|Sí, mediante convenio|Sí, si son limítrofes|Art. 145.1.
+VIII|147.1|El Estatuto de Autonomía es…|La norma institucional básica de cada Comunidad Autónoma|Un reglamento del Gobierno|Una ley ordinaria autonómica|Un tratado entre el Estado y la CA|El Estado lo reconoce y ampara como parte de su ordenamiento.
+VIII|148|¿Qué artículo enumera las competencias que pueden asumir las CCAA?|148|149|150|143|El 149 enumera las exclusivas del Estado.
+VIII|149|¿Qué artículo enumera las competencias exclusivas del Estado?|149|148|150|155|Art. 149.1.
+VIII|150.3|Las leyes de armonización las dicta…|El Estado, apreciando su necesidad las Cortes por mayoría absoluta de cada Cámara|El Gobierno por decreto-ley|Las CCAA de forma conjunta|El Senado por mayoría simple|Art. 150.3.
+VIII|151|¿Qué artículo regula la llamada «vía rápida» de acceso a la autonomía?|151|143|144|148|La vía ordinaria es la del art. 143.
+VIII|154|¿Quién dirige la Administración del Estado en el territorio de cada CA?|El Delegado del Gobierno|El Presidente de la CA|El Subdelegado del Gobierno|El Ministro de Política Territorial|Art. 154.
+VIII|155|Para aplicar el art. 155, el Gobierno necesita…|Requerir antes al Presidente de la CA y la aprobación por mayoría absoluta del Senado|La aprobación por mayoría absoluta del Congreso|Autorización del Tribunal Constitucional|Tres quintos de las Cortes|Art. 155.1.
+VIII|D.T. 5.ª|¿Qué disposición permite a Ceuta y Melilla constituirse en Comunidades Autónomas?|La transitoria quinta|La adicional primera|La transitoria primera|La adicional cuarta|Si lo deciden sus Ayuntamientos y lo autorizan las Cortes por ley orgánica.
+VIII|D.A. 1.ª|¿Qué disposición ampara y respeta los derechos históricos de los territorios forales?|La adicional primera|La transitoria cuarta|La adicional segunda|La derogatoria|D.A. 1.ª.
+IX|159.1|¿Cuántos miembros tiene el Tribunal Constitucional?|12|9|15|10|Nombrados por el Rey.
+IX|159.1|¿Cómo se reparten las propuestas de magistrados del TC?|4 Congreso, 4 Senado, 2 Gobierno y 2 CGPJ|3 Congreso, 3 Senado, 3 Gobierno y 3 CGPJ|6 Congreso, 4 Senado y 2 Gobierno|4 Congreso, 4 Senado y 4 CGPJ|Congreso y Senado, por mayoría de tres quintos.
+IX|159.2|Requisito para ser magistrado del TC|Jurista de reconocida competencia con más de 15 años de ejercicio profesional|Más de 20 años de ejercicio|Ser magistrado del Tribunal Supremo|Más de 10 años de ejercicio|Magistrados, Fiscales, profesores de Universidad, funcionarios públicos y abogados.
+IX|159.3|Mandato de los magistrados del TC|9 años, renovándose por terceras partes cada 3|12 años, renovándose por mitades cada 6|9 años, renovándose todos a la vez|6 años, renovándose por mitades cada 3|Art. 159.3.
+IX|160|El Presidente del TC es nombrado…|Por el Rey, entre sus miembros, a propuesta del Pleno, por 3 años|Por el Rey, a propuesta del Gobierno, por 9 años|Por el Congreso, por 3 años|Por el CGPJ, por 5 años|Art. 160.
+IX|161.2|Si el Gobierno impugna una disposición autonómica, queda suspendida y el TC debe ratificar o levantar la suspensión en…|Un plazo no superior a 5 meses|3 meses|6 meses|1 mes|Art. 161.2.
+IX|162.1|¿Quién NO puede interponer recurso de inconstitucionalidad?|El Ministerio Fiscal|El Defensor del Pueblo|50 Senadores|El Presidente del Gobierno|Legitimados: Presidente del Gobierno, Defensor del Pueblo, 50 Diputados, 50 Senadores y órganos ejecutivos y Asambleas de las CCAA.
+IX|162.1|¿Cuántos Diputados hacen falta para interponer recurso de inconstitucionalidad?|50|35|1/10 de la Cámara|70|O 50 Senadores.
+IX|162.1|¿Quién está legitimado para el recurso de amparo?|Toda persona con interés legítimo, el Defensor del Pueblo y el Ministerio Fiscal|Solo la persona afectada|Solo el Defensor del Pueblo|50 Diputados o 50 Senadores|Art. 162.1.b.
+IX|163|Si un juez considera que una ley aplicable al caso puede ser inconstitucional, plantea…|Una cuestión de inconstitucionalidad|Un recurso de amparo|Un recurso de inconstitucionalidad|Un conflicto de competencias|Art. 163; nunca con efectos suspensivos.
+IX|164.1|Las sentencias del TC tienen valor de cosa juzgada…|Desde el día siguiente a su publicación, y no cabe recurso contra ellas|Desde que se dictan, y son recurribles ante el TS|Tras su sanción por el Rey|A los 20 días de su publicación|Se publican en el BOE con los votos particulares.
+X|166|¿Quién NO puede ejercer la iniciativa de reforma constitucional?|Los ciudadanos (iniciativa popular)|El Gobierno|El Senado|Las Asambleas de las CCAA|El art. 166 remite solo a los apartados 1 y 2 del art. 87.
+X|167.1|La reforma ordinaria se aprueba por…|Tres quintos de cada Cámara|Dos tercios de cada Cámara|Mayoría absoluta de cada Cámara|Tres quintos del Congreso|Si no hay acuerdo, comisión paritaria de Diputados y Senadores.
+X|167.2|Sin acuerdo en la reforma ordinaria, el Congreso puede aprobarla por…|Dos tercios, si el Senado votó a favor por mayoría absoluta|Mayoría absoluta|Tres quintos, sin el Senado|Mayoría simple, tras referéndum|Art. 167.2.
+X|167.3|En la reforma ordinaria hay referéndum si lo pide…|1/10 de los miembros de cualquiera de las Cámaras, en 15 días|1/5 del Congreso, en 30 días|El Gobierno|500.000 ciudadanos|Art. 167.3.
+X|168.1|¿Qué exige el procedimiento agravado del art. 168?|Revisión total, o parcial del Título Preliminar, la Sección 1.ª del Cap. II del Título I o el Título II|Cualquier reforma del Título I|Reformas de los Títulos I, II y VIII|Reformas del Título Preliminar y del Título X|Art. 168.1.
+X|168|Pasos del procedimiento agravado|2/3 de cada Cámara, disolución, ratificación por las nuevas Cámaras por 2/3 y referéndum obligatorio|3/5 de cada Cámara y referéndum si se pide|2/3 del Congreso y referéndum|Mayoría absoluta, disolución y referéndum|Arts. 168.1 a 168.3.
+X|169|No puede iniciarse una reforma constitucional…|En tiempo de guerra o con alguno de los estados del art. 116 vigente|En el último año de legislatura|En periodo electoral|Sin dictamen del Consejo de Estado|Art. 169.
+`;
+
+const TEMAS = [
+  ['G','Generalidades','Fechas, estructura y reformas','—','📜'],
+  ['P','Preliminar','Título Preliminar','1–9','🇪🇸'],
+  ['I','Derechos','Título I · De los derechos y deberes fundamentales','10–55','⚖️',['Art. 10 · Dignidad de la persona','Cap. I · Españoles y extranjeros (11–13)','Cap. II · Derechos y libertades (14–38): art. 14 igualdad · Sec. 1.ª Derechos fundamentales y libertades públicas (15–29) · Sec. 2.ª Derechos y deberes de los ciudadanos (30–38)','Cap. III · Principios rectores de la política social y económica (39–52)','Cap. IV · Garantías de las libertades y derechos (53–54)','Cap. V · Suspensión de los derechos (55)']],
+  ['II','Corona','Título II · De la Corona','56–65','👑'],
+  ['III','Cortes','Título III · De las Cortes Generales','66–96','🏛️',['Cap. I · De las Cámaras (66–80)','Cap. II · De la elaboración de las leyes (81–92)','Cap. III · De los Tratados Internacionales (93–96)']],
+  ['IV','Gobierno','Título IV · Del Gobierno y de la Administración','97–107','🏢'],
+  ['V','Gobierno y Cortes','Título V · Relaciones entre el Gobierno y las Cortes Generales','108–116','🤝'],
+  ['VI','Poder Judicial','Título VI · Del Poder Judicial','117–127','👩‍⚖️'],
+  ['VII','Economía','Título VII · Economía y Hacienda','128–136','💶'],
+  ['VIII','Territorio','Título VIII · De la Organización Territorial del Estado','137–158','🗺️',['Cap. I · Principios generales (137–139)','Cap. II · De la Administración Local (140–142)','Cap. III · De las Comunidades Autónomas (143–158)']],
+  ['IX','Trib. Constitucional','Título IX · Del Tribunal Constitucional','159–165','🔨'],
+  ['X','Reforma','Título X · De la reforma constitucional','166–169','✍️'],
+];
+const T = Object.fromEntries(TEMAS.map(([k, c, l, a, e, s]) => [k, {k, c, l, a, e, s}]));
+
+const MAYORIAS = [
+  ['Ley orgánica','Absoluta del Congreso, en votación final sobre el conjunto','81'],
+  ['Reglamentos de las Cámaras','Absoluta','72'],
+  ['Investidura, 1.ª votación','Absoluta del Congreso','99'],
+  ['Investidura, 2.ª votación (48 h después)','Simple','99'],
+  ['Cuestión de confianza','Simple','112'],
+  ['Moción de censura','Absoluta (la propone 1/10 de los Diputados)','113'],
+  ['Veto del Senado','Absoluta del Senado','90'],
+  ['Levantar el veto','Absoluta del Congreso, o simple pasados 2 meses','90'],
+  ['Estado de sitio','Absoluta del Congreso','116'],
+  ['Aplicar el art. 155','Absoluta del Senado','155'],
+  ['Leyes de armonización','Absoluta de cada Cámara','150'],
+  ['Acusar al Gobierno de traición','Iniciativa de 1/4 y absoluta del Congreso','102'],
+  ['Magistrados del TC (Cortes)','3/5 de cada Cámara','159'],
+  ['Vocales del CGPJ (Cortes)','3/5 de cada Cámara','122'],
+  ['Reforma ordinaria','3/5 de cada Cámara (o 2/3 del Congreso + absoluta del Senado)','167'],
+  ['Referéndum en reforma ordinaria','Lo pide 1/10 de cualquier Cámara en 15 días','167'],
+  ['Reforma agravada','2/3 de cada Cámara, disolución, 2/3 otra vez y referéndum obligatorio','168'],
+];
+const CIFRAS = [
+  ['72 h','Máximo de detención preventiva','17'],['48 h','Entre la 1.ª y la 2.ª votación de investidura','99'],['5 días','Antes de votar una moción de censura','113'],
+  ['15 días','Para que el Rey sancione una ley','91'],['15 días','Máximo del estado de alarma (prórroga con el Congreso)','116'],['20 días','Plazo del Senado en proyectos urgentes','90'],
+  ['30 días','Para convalidar un decreto-ley','86'],['30 + 30','Estado de excepción (prorrogable una vez)','116'],['2 meses','Plazo del Senado para vetar o enmendar','90'],
+  ['2 meses','Sin investidura → disolución','99'],['3 meses','Antelación para presentar los Presupuestos','134'],['5 meses','Para que el TC ratifique o levante la suspensión','161'],
+  ['1 año','Mínimo entre dos disoluciones','115'],['4 años','Legislatura','68'],['5 años','Mandato del CGPJ','122'],['9 años','Mandato del TC (se renueva 1/3 cada 3)','159'],
+  ['18 años','Mayoría de edad','12'],['300–400','Diputados','68'],['4','Senadores por provincia','69'],['21','Mínimo de la Diputación Permanente','78'],
+  ['12','Magistrados del TC (4+4+2+2)','159'],['20 + 1','Vocales del CGPJ + Presidente del TS','122'],['50','Diputados o Senadores para recurrir al TC','162'],['500.000','Firmas para una ILP','87'],
+];
+const FECHAS = [
+  ['15 jun 1977','Primeras elecciones generales democráticas'],
+  ['31 oct 1978','Las Cortes aprueban la Constitución'],
+  ['6 dic 1978','Referéndum: el pueblo español la ratifica (hoy, Día de la Constitución)'],
+  ['27 dic 1978','El Rey la sanciona ante las Cortes'],
+  ['29 dic 1978','Se publica en el BOE y entra en vigor ese mismo día'],
+  ['27 ago 1992','1.ª reforma: art. 13.2 (extranjeros en elecciones municipales)'],
+  ['27 sep 2011','2.ª reforma: art. 135 (estabilidad presupuestaria)'],
+  ['15 feb 2024','3.ª reforma: art. 49 («personas con discapacidad»)'],
+];
+const TRUCOS = [
+  ['Valores superiores (art. 1.1)','Libertad, justicia, igualdad y pluralismo político.','«<b>L</b>os <b>J</b>ueces <b>I</b>mparten <b>P</b>az» → Libertad, Justicia, Igualdad, Pluralismo.'],
+  ['Principios del art. 9.3','Legalidad, jerarquía normativa, publicidad, irretroactividad, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad.','Dilo como un trabalenguas: «LE-JE-PU-I-SE-RE-IN» 🗣️'],
+  ['La Administración (art. 103.1)','Eficacia, jerarquía, descentralización, desconcentración y coordinación.','«<b>E</b>l <b>J</b>efe <b>D</b>esayuna <b>D</b>os <b>C</b>ruasanes» 🥐🥐'],
+  ['Tribunal Constitucional (art. 159)','12 magistrados: 4 Congreso, 4 Senado, 2 Gobierno y 2 CGPJ. 9 años, se renueva un tercio cada 3.','Alineación de fútbol «4-4-2-2» ⚽ y el 9 es el delantero: 9 años.'],
+  ['Senado (art. 69)','4 por provincia; 3 en las islas mayores; 2 en Ceuta y Melilla; 1 en las demás islas. Y cada CA: 1 + otro por millón.','Cuenta atrás «4-3-2-1» 🚀'],
+  ['Estados del art. 116','Alarma: el Gobierno, 15 días. Excepción: el Gobierno con permiso del Congreso, 30 + 30. Sitio: el Congreso por absoluta.','Cuanto más grave, más manda el Congreso: le <b>avisan</b> → le <b>piden permiso</b> → <b>decide él</b>.'],
+  ['Censura vs. confianza','Moción de censura: absoluta, la propone 1/10 y lleva candidato. Cuestión de confianza: simple, la plantea el Presidente.','Echar a alguien cuesta más (absoluta) que confirmarle (simple).'],
+  ['¿Qué protege el amparo?','Art. 14, Sección 1.ª del Cap. II (15–29) y la objeción de conciencia del art. 30.','«Del 14 al 29, más el objetor del 30».'],
+  ['Reforma agravada (art. 168)','Revisión total, o del Título Preliminar, la Sección 1.ª del Cap. II del Título I o el Título II.','Los cimientos, los derechos estrella y el Rey: «Preliminar, Sección 1.ª y Corona» 👑'],
+  ['Fechas de 1978','31-oct Cortes → 6-dic referéndum → 27-dic sanción → 29-dic BOE.','Orden lógico: «Cortes, Pueblo, Rey, BOE». Las dos últimas, en la misma semana de Navidad 🎄'],
+];
+
+const Q = RAW.trim().split('\n').map((l, n) => {
+  const f = l.split('|');
+  console.assert(f.length === 8 && T[f[0]] && new Set(f.slice(3, 7)).size === 4, 'Pregunta mal escrita, línea ' + (n + 1) + ':', l);
+  return {t:f[0], a:f[1], q:f[2], ok:f[3], ko:f.slice(4, 7), e:f[7]};
+});
+
+// ═══ ESTADO (se guarda en este navegador) ═══
+const S = Object.assign({m:{}, f:[], xp:0, best:{}, last:'', racha:0}, JSON.parse(localStorage.getItem('ce2') || '{}'));
+if (!S.f.length && localStorage.getItem('ce-fallos')) S.f = JSON.parse(localStorage.getItem('ce-fallos')); // fallos de la versión anterior
+const fallos = new Set(S.f);
+const UMBRAL = [0, 100, 300, 700, 1300, 2200, 3500, 5000];
+const RANGO = ['Opositora novata','Lectora del BOE','Estudiante aplicada','Conocedora del Preámbulo','Letrada de las Cortes','Magistrada del Supremo','Consejera de Estado','Presidenta del TC'];
+const BIEN = ['¡Correcto! ✨','¡Bien! 👏','¡Exacto! 🎯','¡Eso es! 💪','¡Perfecto! ⭐','¡Clavada! 🔨'];
+
+const $ = s => document.querySelector(s), app = $('#app'), dlg = $('#dlg');
+const dia = d => d.toLocaleDateString('sv');
+const hoy = () => dia(new Date()), ayer = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dia(d); };
+const racha = () => S.last === hoy() || S.last === ayer() ? S.racha : 0;
+const nivel = () => { let n = 0; while (n + 1 < UMBRAL.length && S.xp >= UMBRAL[n + 1]) n++; return n; };
+const mezcla = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+const pool = t => t ? Q.filter(q => q.t === t) : Q;
+const deFallos = () => Q.filter(q => fallos.has(q.q));
+const dom = qs => qs.filter(q => (S.m[q.q] || 0) >= 2).length; // dominada = acertada 2 veces seguidas
+const pct = qs => Math.round(dom(qs) / qs.length * 100);
+const temaSel = id => `<label>Tema<select id="${id}"><option value="">Todo el temario (${Q.length})</option>${TEMAS.map(([k]) => `<option value="${k}">${T[k].e} ${T[k].c} (${pool(k).length})</option>`).join('')}</select></label>`;
+
+function save() {
+  S.f = [...fallos];
+  localStorage.setItem('ce2', JSON.stringify(S));
+  $('#racha').textContent = '🔥 ' + racha();
+  $('#xp').textContent = '⭐ ' + S.xp;
+  $('#nf').textContent = fallos.size || '';
+}
+function apunta(q, bien, combo = 0) {
+  const antes = nivel();
+  if (bien) { S.m[q.q] = Math.min(3, (S.m[q.q] || 0) + 1); fallos.delete(q.q); S.xp += 10 + Math.min(combo, 10) * 2; }
+  else { S.m[q.q] = 0; fallos.add(q.q); }
+  if (S.last !== hoy()) { S.racha = S.last === ayer() ? S.racha + 1 : 1; S.last = hoy(); }
+  save();
+  if (nivel() > antes) { setTimeout(() => pop('🎉 ¡Subes a ' + RANGO[nivel()] + '!', true), 300); confeti(); }
+}
+function pop(txt, grande) {
+  const p = document.createElement('div');
+  p.className = 'pop' + (grande ? ' grande' : ''); p.textContent = txt;
+  document.body.append(p); setTimeout(() => p.remove(), 1700);
+}
+function confeti() {
+  const c = ['#b4232a', '#e0a100', '#16a34a', '#3b82f6', '#f472b6'];
+  for (let i = 0; i < 90; i++) {
+    const s = document.createElement('i');
+    s.className = 'cf';
+    s.style.cssText = `left:${Math.random() * 100}vw;background:${c[i % 5]};animation-delay:${Math.random() * .6}s;animation-duration:${2 + Math.random() * 1.5}s`;
+    document.body.append(s); setTimeout(() => s.remove(), 4500);
+  }
+}
+
+let tick = null, tmo = null, key = null, PEN = true, repetir = null;
+const limpia = () => { clearInterval(tick); clearTimeout(tmo); key = null; };
+document.onkeydown = e => { if (key && !dlg.open && !e.target.closest('select')) key(e); };
+dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+const cierra = () => dlg.close();
+
+function tab(v, ...args) {
+  limpia(); dlg.open && dlg.close();
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  scrollTo(0, 0); V[v](...args);
+}
+
+// ═══ PANTALLAS ═══
+const V = {
+  inicio() {
+    const n = nivel(), sig = UMBRAL[n + 1], p = sig ? (S.xp - UMBRAL[n]) / (sig - UMBRAL[n]) * 100 : 100, d = dom(Q);
+    app.innerHTML = `
+      <section class="hero"><div style="position:relative;z-index:1"><div class="kicker">Nivel ${n + 1} · 🔥 ${racha()} ${racha() === 1 ? 'día' : 'días'} seguidos</div><h2>${RANGO[n]}</h2>
+        <div class="xpbar"><i style="width:${p}%"></i></div><div class="small">${sig ? `${S.xp} / ${sig} XP para «${RANGO[n + 1]}»` : '¡Nivel máximo! 🏆'}</div></div>
+        <div class="ring" style="--p:${Math.round(d / Q.length * 100)}"><span><b>${d}</b><small>de ${Q.length}<br>dominadas</small></span></div></section>
+      <button class="cta" onclick="sesion()">▶ Sesión de hoy<small>15 preguntas: tus fallos y lo que aún no dominas</small></button>
+      <h3 class="sec">Temario</h3>
+      <div class="grid">${TEMAS.map(([k]) => `<button class="tcard" onclick="abreTema('${k}')"><div class="ring" style="--p:${pct(pool(k))}"><span>${T[k].e}</span></div><div><b>${T[k].c}</b><small>${k === 'G' ? 'Fechas y reformas' : 'Título ' + (k === 'P' ? 'Prel.' : k) + ' · ' + T[k].a} · ${pct(pool(k))}%</small></div></button>`).join('')}</div>
+      <p class="muted" style="text-align:center;margin-top:20px">Una pregunta está <b>dominada</b> cuando la aciertas dos veces seguidas.</p>`;
+  },
+  jugar() {
+    app.innerHTML = `<div class="modos">
+      <div class="modo ancho"><div class="mi">📝</div><b>Examen</b><p>Como el de verdad: nota sobre 10 y penalización por fallo.</p>
+        <div class="row">${temaSel('ts')}<label>Preguntas<select id="n"><option>10</option><option selected>20</option><option>50</option><option value="999">Todas</option></select></label></div>
+        <label class="chk"><input type="checkbox" ${PEN ? 'checked' : ''} onchange="PEN=this.checked"> Restar fallos (3 fallos quitan 1 acierto)</label>
+        <button class="b p" onclick="jugar('examen', mezcla(pool($('#ts').value)).slice(0, +$('#n').value))">Empezar examen</button></div>
+      <button class="modo" onclick="jugar('reloj')"><div class="mi">⏱️</div><b>Contrarreloj</b><p>60 segundos. ¿Cuántas aciertas?</p><span class="rec">🏆 Récord: ${S.best.reloj || 0}</span></button>
+      <button class="modo" onclick="jugar('vidas')"><div class="mi">❤️</div><b>Supervivencia</b><p>3 vidas. ¿Hasta dónde llegas sin caer?</p><span class="rec">🏆 Récord: ${S.best.vidas || 0}</span></button>
+      <button class="modo" onclick="tarjetas(Q)"><div class="mi">🃏</div><b>Tarjetas</b><p>Piensa la respuesta, gira la tarjeta y sé sincera.</p></button>
+      <button class="modo" onclick="tab('fallos')"><div class="mi">🎯</div><b>Repesca</b><p>Solo las que has fallado.</p><span class="rec">${fallos.size} pendientes</span></button>
+    </div>`;
+  },
+  aprender(sub = 'trucos') {
+    const S2 = {
+      trucos: ['💡 Trucos', () => TRUCOS.map(([t, d, tip]) => `<div class="card"><h3 style="margin:0 0 6px">${t}</h3><div class="muted">${d}</div><div class="tip">💡 ${tip}</div></div>`).join('')],
+      mayorias: ['🗳️ Mayorías', () => `<div class="nota"><b>Simple:</b> más síes que noes. <b>Absoluta:</b> la mitad más uno de los miembros (176 de 350 Diputados).</div><div class="may">${MAYORIAS.map(([q, m, a]) => `<div><b>${q}</b><span class="m">${m}</span><span class="pill">Art. ${a}</span></div>`).join('')}</div>`],
+      cifras: ['🔢 Plazos y cifras', () => `<div class="tiles">${CIFRAS.map(([n, d, a]) => `<div class="tile"><b>${n}</b><p>${d}</p><span class="pill">Art. ${a}</span></div>`).join('')}</div>`],
+      fechas: ['📅 Fechas', () => `<div class="card"><div class="tl">${FECHAS.map(([f, d]) => `<div><b>${f}</b><span class="muted">${d}</span></div>`).join('')}</div></div>`],
+      esquema: ['🧭 Esquema', () => TEMAS.filter(([k]) => k !== 'G').map(([k]) => `<details class="card"><summary style="cursor:pointer;font-weight:700">${T[k].e} ${T[k].l} <span class="muted">· arts. ${T[k].a}</span></summary>${T[k].s ? `<ul class="subs">${T[k].s.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<button class="b" style="margin-top:12px" onclick="abreTema('${k}')">Estudiar este título →</button></details>`).join('') + `<div class="nota">Preámbulo · 169 artículos · 4 disposiciones adicionales, 9 transitorias, 1 derogatoria y 1 final.</div>`],
+    };
+    app.innerHTML = `<div class="chips">${Object.entries(S2).map(([k, [n]]) => `<button class="chipb ${k === sub ? 'on' : ''}" onclick="V.aprender('${k}')">${n}</button>`).join('')}</div>${S2[sub][1]()}`;
+  },
+  fallos() {
+    const L = deFallos();
+    app.innerHTML = !L.length
+      ? `<div class="card fin"><div class="emoji">🎉</div><h2>Ningún fallo pendiente</h2><p class="muted">Cuando falles una pregunta aparecerá aquí, y se irá en cuanto la aciertes.</p><button class="b p" onclick="sesion()">Hacer la sesión de hoy</button></div>`
+      : `<div class="card"><h2 style="margin:0 0 4px">🎯 ${L.length} por repasar</h2><p class="muted" style="margin-top:0">Se quitan solas cuando las aciertas.</p>
+          <div class="row dos"><button class="b p" onclick="jugar('repesca', mezcla(deFallos()))">Repesca</button><button class="b" onclick="tarjetas(deFallos())">Tarjetas</button></div></div>`
+        + L.map(q => `<div class="card"><span class="pill">${T[q.t].e} ${T[q.t].c} · Art. ${q.a}</span><p class="lq">${q.q}</p><p class="la">→ ${q.ok}</p></div>`).join('')
+        + `<button class="b full" onclick="if(confirm('¿Vaciar todos los fallos?')){fallos.clear();save();V.fallos()}">Vaciar lista</button>`;
+  },
+};
+
+function abreTema(k) {
+  const t = T[k], qs = pool(k);
+  dlg.innerHTML = `<button class="x" onclick="cierra()" aria-label="Cerrar">✕</button><div class="emoji">${t.e}</div><h2>${t.l}</h2>
+    <p class="muted" style="margin:0">${t.a !== '—' ? 'Artículos ' + t.a + ' · ' : ''}${qs.length} preguntas · ${dom(qs)} dominadas</p>
+    ${t.s ? `<ul class="subs">${t.s.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
+    <div class="stack">
+      <button class="b" onclick="expres('${k}')">⚡ <b>Repaso exprés</b> · lee todas las respuestas</button>
+      <button class="b" onclick="cierra();tarjetas(pool('${k}'))">🃏 <b>Tarjetas</b> · piensa y gira</button>
+      <button class="b p" onclick="cierra();jugar('examen', mezcla(pool('${k}')))">📝 <b>Test</b> de este título</button>
+    </div>`;
+  dlg.showModal();
+}
+
+function expres(k) {
+  limpia(); dlg.open && dlg.close(); scrollTo(0, 0);
+  const qs = pool(k);
+  app.innerHTML = `<button class="b" onclick="tab('inicio')">← Volver</button><h2>${T[k].e} ${T[k].l}</h2>
+    <div class="nota">⚡ Léelas de un tirón, sin agobios. Después, el test para ver qué se ha quedado.</div>
+    ${qs.map(q => `<div class="card"><span class="pill">Art. ${q.a}</span><p class="lq">${q.q}</p><p class="la">→ ${q.ok}</p><p class="muted" style="margin:4px 0 0">${q.e}</p></div>`).join('')}
+    <button class="cta" onclick="jugar('examen', mezcla(pool('${k}')))">📝 ¡Ahora, al test!</button>`;
+}
+
+function sesion() {
+  const f = mezcla(deFallos()).slice(0, 6), dentro = new Set(f);
+  const nuevas = mezcla(Q.filter(q => !dentro.has(q) && (S.m[q.q] || 0) < 2)), resto = mezcla(Q.filter(q => !dentro.has(q) && (S.m[q.q] || 0) >= 2));
+  jugar('sesion', mezcla([...f, ...nuevas, ...resto].slice(0, 15)));
+}
+
+// ═══ JUEGO ═══ modos: examen, sesion, repesca (con explicación) · reloj, vidas (rápidos)
+function jugar(modo, L) {
+  limpia(); dlg.open && dlg.close(); scrollTo(0, 0);
+  const rapido = modo === 'reloj' || modo === 'vidas';
+  if (rapido) L = mezcla(Q);
+  if (!L || !L.length) return alert('No hay preguntas.');
+  let i = 0, ok = 0, ko = 0, combo = 0, maxc = 0, vidas = 3, t = 60;
+  const xp0 = S.xp;
+
+  const fin = () => {
+    limpia();
+    const gan = S.xp - xp0, total = ok + ko;
+    let tit, big, msg, fiesta = false;
+    if (modo === 'examen') {
+      const nota = Math.max(0, (ok - (PEN ? ko / 3 : 0)) / L.length * 10);
+      tit = 'Tu nota'; big = nota.toFixed(2); fiesta = nota >= 7;
+      msg = nota >= 9 ? '¡Matrícula! Así se aprueba una oposición 🏆' : nota >= 7 ? '¡Muy bien! Vas camino de la plaza 💪' : nota >= 5 ? 'Aprobado. Repasa los fallos y sube nota 📈' : 'Hoy toca repasar: mira tus fallos y vuelve a por ello 💡';
+    } else if (rapido) {
+      const rec = S.best[modo] || 0;
+      tit = modo === 'reloj' ? 'Aciertos en 60 segundos' : 'Preguntas superadas'; big = ok;
+      if (ok > rec) { S.best[modo] = ok; save(); fiesta = true; msg = '🏆 ¡Nuevo récord!'; } else msg = `Tu récord: ${rec}. ¡Casi!`;
+    } else {
+      tit = modo === 'sesion' ? 'Sesión completada' : 'Repesca completada'; big = `${ok}/${total}`; fiesta = ok >= total * .8;
+      msg = fiesta ? '¡Genial! Cada día un poco más cerca 🌟' : 'Las falladas te esperan en «Fallos» para la repesca 🎯';
+    }
+    repetir = () => modo === 'sesion' ? sesion() : modo === 'repesca' ? jugar('repesca', mezcla(deFallos())) : jugar(modo, mezcla(L));
+    app.innerHTML = `<div class="card fin"><div class="muted">${tit}</div><div class="big">${big}</div><p style="font-weight:600">${msg}</p>
+      <div class="stats"><div><b>${ok}</b>aciertos</div><div><b>${ko}</b>fallos</div><div><b>${maxc}</b>mejor racha</div><div><b>+${gan}</b>XP</div></div>
+      <div class="row center"><button class="b p" onclick="repetir()">↻ Otra vez</button>${fallos.size ? `<button class="b" onclick="tab('fallos')">🎯 Fallos</button>` : ''}<button class="b" onclick="tab('inicio')">🏠 Inicio</button></div></div>`;
+    if (fiesta) confeti();
+  };
+
+  if (modo === 'reloj') tick = setInterval(() => {
+    t--;
+    if ($('#rl')) { $('#rl').textContent = t + ' s'; $('#tb').style.width = t / 60 * 100 + '%'; }
+    if (t <= 0) fin();
+  }, 1000);
+
+  const pinta = () => {
+    if (i >= L.length || vidas <= 0) return fin();
+    const q = L[i], ops = mezcla([q.ok, ...q.ko]);
+    let resp = false;
+    const hud = modo === 'reloj' ? `<span>⏱️ <span id="rl">${t} s</span></span>` : modo === 'vidas' ? `<span>${'❤️'.repeat(vidas)}${'🤍'.repeat(3 - vidas)}</span>` : `<span>${i + 1} / ${L.length}</span>`;
+    const ancho = modo === 'reloj' ? t / 60 * 100 : modo === 'vidas' ? 100 : i / L.length * 100;
+    app.innerHTML = `<div class="hud">${hud}<span class="combo ${combo >= 2 ? 'on' : ''}">🔥 x${combo}</span><span>✓ ${ok}</span></div>
+      <div class="bar ${modo === 'reloj' ? 'reloj' : ''}"><i id="tb" style="width:${ancho}%"></i></div>
+      <div class="card q"><div class="qmeta"><span class="pill">${T[q.t].e} ${T[q.t].c}</span><span class="muted">Art. ${q.a}</span></div><h2>${q.q}</h2>
+      ${ops.map((o, k) => `<button class="opt" data-k="${k}"><span class="letra">${'ABCD'[k]}</span><span>${o}</span></button>`).join('')}<div id="fb"></div></div>
+      <p class="keys">Teclas 1-4 o A-D para responder · Enter: siguiente</p>`;
+    const bs = app.querySelectorAll('.opt');
+    const sigue = () => { i++; pinta(); };
+    const responde = k => {
+      if (resp) return; resp = true;
+      const bien = ops[k] === q.ok;
+      if (bien) { ok++; combo++; maxc = Math.max(maxc, combo); } else { ko++; combo = 0; if (modo === 'vidas') vidas--; navigator.vibrate?.(90); }
+      apunta(q, bien, combo);
+      bs.forEach((b, j) => { b.disabled = true; if (ops[j] === q.ok) b.classList.add('ok'); else if (j === k) b.classList.add('ko'); });
+      if (bien && [3, 5, 10, 15, 20, 30].includes(combo)) pop(`🔥 ¡${combo} seguidas!`, true);
+      if (rapido) {
+        if (!bien) $('#fb').innerHTML = `<div class="exp ko"><div class="et">✗ Era: ${q.ok}</div></div>`;
+        tmo = setTimeout(sigue, bien ? 650 : 1900);
+        return;
+      }
+      $('#fb').innerHTML = `<div class="exp ${bien ? 'ok' : 'ko'}"><div class="et">${bien ? pick(BIEN) : '✗ La correcta era: ' + q.ok}</div>${q.e}</div>
+        <button class="b p full" id="sig">${i + 1 < L.length ? 'Siguiente →' : 'Ver resultado'}</button>`;
+      $('#sig').onclick = sigue;
+      $('#sig').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+    };
+    bs.forEach(b => b.onclick = () => responde(+b.dataset.k));
+    key = e => {
+      const k = Math.max('1234'.indexOf(e.key), 'abcd'.indexOf(e.key.toLowerCase()));
+      if (!resp && e.key.length === 1 && k >= 0) responde(k);
+      else if (resp && !rapido && e.key === 'Enter') { e.preventDefault(); sigue(); }
+    };
+  };
+  pinta();
+}
+
+function tarjetas(L) {
+  limpia(); scrollTo(0, 0);
+  L = mezcla(L);
+  if (!L.length) return alert('No hay tarjetas.');
+  let i = 0, si = 0;
+  const pinta = () => {
+    if (i >= L.length) {
+      key = null;
+      repetir = () => tarjetas(L);
+      app.innerHTML = `<div class="card fin"><div class="emoji">🃏</div><h2>¡Mazo terminado!</h2><p>Te sabías <b>${si}</b> de ${L.length}.</p>
+        <div class="row center"><button class="b p" onclick="repetir()">↻ Otra vuelta</button><button class="b" onclick="tab('fallos')">🎯 Fallos</button></div></div>`;
+      if (si >= L.length * .8) confeti();
+      return;
+    }
+    const q = L[i];
+    app.innerHTML = `<div class="hud"><span>${i + 1} / ${L.length}</span><span>✓ ${si}</span></div><div class="bar"><i style="width:${i / L.length * 100}%"></i></div>
+      <div class="flip" id="fc"><div class="inner">
+        <div class="face"><span class="pill">${T[q.t].e} ${T[q.t].c} · Art. ${q.a}</span><h2>${q.q}</h2><span class="muted">👆 Piensa la respuesta y toca para girar</span></div>
+        <div class="face back"><span class="pill">✓ Respuesta</span><h2>${q.ok}</h2><span class="muted">${q.e}</span></div>
+      </div></div>
+      <div class="row dos" id="bt" hidden><button class="b no" id="no">✗ No la sabía</button><button class="b si" id="si">✓ La sabía</button></div>
+      <p class="keys">Espacio: girar · ←: no la sabía · →: la sabía</p>`;
+    const gira = () => { $('#fc').classList.add('on'); $('#bt').hidden = false; };
+    const marca = s => { if (!$('#fc').classList.contains('on')) return; apunta(q, s); if (s) si++; i++; pinta(); };
+    $('#fc').onclick = gira;
+    $('#no').onclick = () => marca(false);
+    $('#si').onclick = () => marca(true);
+    key = e => {
+      if (e.key === ' ') { e.preventDefault(); gira(); }
+      else if (e.key === 'ArrowLeft') marca(false);
+      else if (e.key === 'ArrowRight') marca(true);
+    };
+  };
+  pinta();
+}
+
+save();
+tab('inicio');
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
